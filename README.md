@@ -3,7 +3,7 @@
 Projeto de estudo: catálogo, carrinho, checkout com pagamento **de teste simulado**, pedidos e estoque transacional. Nenhum cartão real é pedido ou processado.
 
 ## Demo hospedada
-**https://paulohenriquesg77.github.io/loja/** — catálogo, carrinho e checkout de teste funcionando no navegador, sem cartão real.
+**https://paulohenriquesg77.github.io/loja/** — catálogo com **20 produtos**, cada um com ilustração SVG própria (gerada para o projeto, leve e com texto alternativo), preços e estoques variados, busca por nome/descrição e filtro por categoria (Setup, Papelaria, Livros e Acessórios), carrinho e checkout de teste funcionando no navegador, sem cartão real. O seed do servidor local traz os mesmos 20 produtos.
 
 Limite honesto da demo: é uma página estática no GitHub Pages. Estoque e pedidos ficam salvos só no navegador de quem visita (localStorage), não há servidor, entrega nem compra de verdade. A loja completa, com estoque transacional no SQLite, é este repositório rodando local.
 

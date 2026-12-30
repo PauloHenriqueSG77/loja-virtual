@@ -2,6 +2,11 @@
 
 Projeto de estudo: catálogo, carrinho, checkout com pagamento **de teste simulado**, pedidos e estoque transacional. Nenhum cartão real é pedido ou processado.
 
+## Demo hospedada
+**https://paulohenriquesg77.github.io/loja/** — catálogo, carrinho e checkout de teste funcionando no navegador, sem cartão real.
+
+Limite honesto da demo: é uma página estática no GitHub Pages. Estoque e pedidos ficam salvos só no navegador de quem visita (localStorage), não há servidor, entrega nem compra de verdade. A loja completa, com estoque transacional no SQLite, é este repositório rodando local.
+
 ## Rodar
 ```bash
 npm test
@@ -18,14 +23,14 @@ Abra `http://127.0.0.1:3000`.
 - Critérios: código limpo e parâmetros fundamentais de segurança definidos por Paulo/Celeste.
 
 ## Limites honestos
-Sem login de cliente, sem gateway real, sem frete, sem deploy público e sem custo. Próximo passo seria integrar gateway em ambiente sandbox com webhook idempotente.
+Sem login de cliente, sem gateway real e sem frete. O servidor roda local, sem custo; a demo pública é estática e local ao navegador (ver acima). Próximo passo seria integrar gateway em ambiente sandbox com webhook idempotente.
 
 ## Parâmetros de segurança e código limpo
 
 Regra permanente dos meus projetos (definida em 30/12/2026): revisar antes de publicar — nenhum segredo no frontend, entradas validadas, consultas parametrizadas, saída escapada contra XSS, permissão conferida em acesso por id (IDOR/BOLA), servidor sem chamar endereço arbitrário (SSRF), senha só com hash forte e salt, limite contra abuso de requisições, rotas administrativas sem exposição/enumeração e erro genérico para o usuário. Código limpo: nomes claros, funções pequenas com uma responsabilidade, erro explícito, testes das regras e refatoração sem mudar comportamento. Abaixo, o que se aplica **neste** projeto — sem afirmar proteção que ele não tem.
 
 - **Aplica:** nenhum segredo no frontend/repositório; itens/quantidades validados; SQLite parametrizado; frontend com `textContent` contra XSS; baixa de estoque atômica em transação com 409 sem gravar pedido; pedido lido só com token aleatório guardado como hash, token errado = 404 genérico (IDOR/enumeração); payload limitado, rate limit no checkout, CSP/cabeçalhos e erro genérico.
-- **Não se aplica / ainda não tem:** login/senha de cliente, cartão ou gateway real (pagamento é token simulado de teste), upload, frete e SSRF (servidor não busca URL de usuário). Sem deploy público; gateway real exigiria sandbox, webhook idempotente e HTTPS.
+- **Não se aplica / ainda não tem:** login/senha de cliente, cartão ou gateway real (pagamento é token simulado de teste), upload, frete e SSRF (servidor não busca URL de usuário). Servidor sem deploy público — a demo hospedada é estática, com estoque/pedidos só no navegador; gateway real exigiria sandbox, webhook idempotente e HTTPS.
 - **Código limpo:** regra central — estoque nunca negativo — provada em teste de compras simultâneas (7/7) e limites honestos no README.
 
 <sub>oguro</sub>
